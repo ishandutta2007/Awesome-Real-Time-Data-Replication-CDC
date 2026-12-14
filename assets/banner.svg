@@ -196,7 +196,7 @@
         text-anchor="middle" 
         filter="url(#glow)"
         letter-spacing="1.5">
-    Awesome Real-Time Data Replication & CDC
+    Awesome Real-Time Data Replication &amp; CDC
   </text>
   
   <!-- Subtitle -->
