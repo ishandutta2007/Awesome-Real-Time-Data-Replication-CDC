@@ -2,6 +2,12 @@
 
 ![Banner](assets/banner.svg)
 
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
+</p>
+
 ## Top Real-Time Data Replication & CDC Ecosystem 📊
 
 
@@ -87,3 +93,24 @@ Star the repo if you find it useful! ⭐
 **Made for data engineers, platform teams, and architects evaluating real-time replication and CDC infrastructure.**  
 
 Let's make CDC choices more open, source-aware, and honestly scoped. 🎯
+
+---
+
+## ⭐ Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Real-Time-Data-Replication-CDC&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Real-Time-Data-Replication-CDC&type=date&legend=top-left)
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Real-Time-Data-Replication-CDC&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Real-Time-Data-Replication-CDC&type=date&legend=top-left)
+
+---
+
+## 💖 Support
+
+Thank you for checking out this curated list! If you find it useful, please consider:
+
+- ⭐ **Starring** this repository
+- 🍴 **Forking** it for your own use
+- 📢 **Sharing** it with your network
+- 💬 **Contributing** by adding missing tools or updating entries
+- ☕ **Buying me a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007)
+
+Your support helps keep this list updated and maintained! 🙏
