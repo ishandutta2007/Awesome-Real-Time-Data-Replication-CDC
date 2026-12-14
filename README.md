@@ -45,7 +45,7 @@ The **Real-Time Data Replication & CDC market** is estimated at **$8.5B+ in 2024
 
 ## Open-Source GitHub Projects 🌟
 
-| Project | Stars | Description |
+| Project | GitHub_Stars | Description |
 |---------|-------|-------------|
 | [Debezium](https://github.com/debezium/debezium) | ![Debezium Stars](https://img.shields.io/github/stars/debezium/debezium?style=social&color=white) | The reference open-source CDC platform (Apache-2.0). Captures row-level changes from MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, CockroachDB, and more, streaming them to Kafka or directly to applications via Debezium Server. **Log-based**—reads transaction logs (WAL, binlog, redo) without polling or dual writes. Records LSN/position per event for fault-tolerant resume. Debezium Server 3.7+ adds a native Zerobus Ingest sink for direct Delta Lake writes without Kafka. **Best for**: Kafka-centric CDC pipelines and any team wanting the most mature open-source CDC implementation. |
 | [Airbyte Core (self-managed)](https://github.com/airbytehq/airbyte) | ![Airbyte Stars](https://img.shields.io/github/stars/airbytehq/airbyte?style=social&color=white) | Open-source data replication platform (MIT for platform, connectors vary). 700+ connectors covering databases, SaaS, files, and APIs. Supports CDC, incremental, and full-refresh sync modes. Connector Builder for custom sources; PyAirbyte for Python workflows. **Best for**: broad connector coverage when you need ELT and CDC from many source types. |
@@ -58,7 +58,7 @@ The **Real-Time Data Replication & CDC market** is estimated at **$8.5B+ in 2024
 | [Canoe](https://github.com/canoe-io/canoe) | ![Canoe Stars](https://img.shields.io/github/stars/canoe-io/canoe?style=social&color=white) | Lightweight CDC framework for MySQL/PostgreSQL (MIT, Go). Binlog/WAL parsing with schema registry integration. **Best for**: embedding CDC in custom applications. |
 | [Maxwell](https://github.com/zendesk/maxwell) | ![Maxwell Stars](https://img.shields.io/github/stars/zendesk/maxwell?style=social&color=white) | MySQL binlog CDC to Kafka/Kinesis (Apache-2.0, Java). Simple, reliable, used at scale by Zendesk. **Best for**: MySQL-only CDC pipelines needing minimal ops overhead. |
 
-*Sorted by GitHub stars (descending).*
+*Sorted by GitHub_Stars (descending).*
 
 ### Additional Strong Open-Source Options 🔧
 
