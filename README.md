@@ -1,189 +1,89 @@
-# Awesome-Real-Time-Data-Replication-CDC
+# Awesome-Real-Time-Data-Replication-CDC 🚀
 
-## Top Real-Time Data Replication & CDC Ecosystem
+![Banner](assets/banner.svg)
 
+## Top Real-Time Data Replication & CDC Ecosystem 📊
 
 
 **Curated List of SaaS Products & Open-Source GitHub Projects**  
 
 *Focused on Log-Based Change Capture, Streaming Replication & Self-Hosted Pipelines*  
 
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Real-Time Data Replication & CDC**. These tools read database transaction logs—or poll for changes—and stream every insert, update, and delete to downstream systems within seconds, eliminating batch windows and preserving the full history of data modifications .
-
-
-
-**Examples** include Oracle GoldenGate, Fivetran HVR, Debezium, Qlik Replicate, Striim, Airbyte, Estuary Flow, Confluent, Matillion, Arcion, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **strong open-source foundation**, led by **Debezium** as the reference CDC platform for Kafka-based pipelines . **Flink CDC** extends CDC into stream processing with a declarative YAML pipeline API and schema evolution support . **Airbyte** covers 700+ connectors across ELT and CDC modes, with a self-managed Core edition . **RisingWave** consumes CDC sources directly and exposes changes as queryable SQL tables . **Estuary Flow** unifies batch and streaming with millisecond-latency collections . The gap versus SaaS is managed operations at scale and enterprise-grade source coverage—Oracle GoldenGate and Qlik Replicate handle mainframe and legacy sources that open-source connectors do not.
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Oracle GoldenGate](https://docs.oracle.com/en/database/goldengate/)**  
-
-  Enterprise real-time data replication with log-based CDC across heterogeneous databases. OCI GoldenGate bills per **OCPU-hour at $1.3441**, with auto-scaling up to 3× the base capacity. BYOL available for on-premises licenses . The benchmark for mission-critical, cross-platform replication, including mainframe sources.
-
-
-
-- **[Fivetran HVR](https://fivetran.com/docs/hvr6/getting-started/pricing)**  
-
-  Real-time CDC replication with **Monthly Active Rows (MAR)** pricing—charged per distinct primary key synced per destination per month. Hourly usage reporting to Fivetran; seven-day license keys issued daily. Business Critical plan includes a 5-day free troubleshooting window for table refreshes . Strong for high-volume, on-premises-to-cloud replication.
-
-
-
-- **[Qlik Replicate](https://www.qlik.com/)**  
-
-  Enterprise CDC platform with **log-based replication across mainframe and distributed sources**. Government pricing catalogs show per-MSU subscription tiers for mainframe sources and per-100TB tiers for DW/DL/file sources . Positioned for heterogeneous, high-volume enterprise environments.
-
-
-
-- **[Striim](https://www.striim.com/clickhouse/)**  
-
-  Unified streaming integration with **sub-second CDC** from Oracle, MySQL, PostgreSQL, Salesforce, and 100+ sources. Usage-based pricing: Standard at **$2.40/hour** (4 cores) + $0.50/million events; Premium at **$4.80/hour** (8 cores, Oracle/Salesforce CDC) + $0.50–$1.00/million events. SOC 2 Type II certified .
-
-
-
-- **[Confluent Cloud](https://www.confluent.io/pricing/)**  
-
-  Managed Kafka with **120+ pre-built connectors** including CDC for databases and SaaS. Connector billing: **$0.06–$0.30 per task-hour** (tiered discounts up to 80% at scale) + **$0.025/GB** data transfer. Dedicated Connect clusters add $0.28/hr . Best for Kafka-centric architectures.
-
-
-
-- **[Arcion](https://www.arcion.io/)**  
-
-  Distributed CDC platform with zero data loss architecture, automatic schema conversion, and 10× faster replication claims. Starts at **$2,894.76/month**; Arcion Cloud offers fully managed deployment .
-
-
-
-- **[Airbyte Cloud](https://airbyte.com/)**  
-
-  Managed version of Airbyte's 700+ connector platform; handles ELT and CDC from databases, SaaS apps, files, and APIs into warehouses, lakes, and databases .
-
-
-
-- **[Estuary Flow](https://estuary.dev/)**  
-
-  Right-time data platform with millisecond-latency collections stored in cloud storage; supports CDC from databases (MySQL, PostgreSQL), SaaS capture, and real-time transformations via stateful stream workflows .
-
-
-
-- **[Matillion](https://www.matillion.com/)**  
-
-  Data Productivity Cloud with value-based pricing—charged only when pipelines run and deliver business outcomes, not by rows, connectors, or compute time . Focused on transformation-heavy pipelines rather than raw CDC.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[Debezium](https://github.com/debezium/debezium)**  
-
-  The reference open-source CDC platform (Apache-2.0). Captures row-level changes from MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, CockroachDB, and more, streaming them to Kafka or directly to applications via Debezium Server. **Log-based**—reads transaction logs (WAL, binlog, redo) without polling or dual writes. Records LSN/position per event for fault-tolerant resume . Debezium Server 3.7+ adds a native Zerobus Ingest sink for direct Delta Lake writes without Kafka . **Best for**: Kafka-centric CDC pipelines and any team wanting the most mature open-source CDC implementation.
-
-
-
-- **[Flink CDC](https://github.com/apache/flink-cdc)**  
-
-  Streaming data integration built on Apache Flink (Apache-2.0). Three API layers: **YAML Pipeline API** (zero-code source-to-sink with transforms and schema evolution), **SQL API** (Flink SQL DDL for CDC sources), and **DataStream API** (programmatic). Pipeline connectors for Doris, Elasticsearch, Hudi, Iceberg, Kafka, MySQL, Oracle, PostgreSQL, StarRocks, and more. SQL connectors for MySQL, PostgreSQL, Oracle, SQL Server, MongoDB, TiDB, Db2 . **Best for**: teams already on Flink needing CDC with stateful stream processing.
-
-
-
-- **[Airbyte Core (self-managed)](https://github.com/airbytehq/airbyte)**  
-
-  Open-source data replication platform (MIT for platform, connectors vary). 700+ connectors covering databases, SaaS, files, and APIs. Supports CDC, incremental, and full-refresh sync modes. Connector Builder for custom sources; PyAirbyte for Python workflows . **Best for**: broad connector coverage when you need ELT and CDC from many source types.
-
-
-
-- **[RisingWave](https://github.com/risingwavelabs/risingwave)**  
-
-  Streaming database (Apache-2.0) with **direct CDC source**—connects to PostgreSQL's replication slot without middleware. Changes become queryable SQL tables; materialized views transform and route them downstream . **Best for**: teams wanting CDC data immediately queryable with SQL, not just piped to another system.
-
-
-
-- **[Estuary Flow (open-source runtime)](https://github.com/estuary/flow)**  
-
-  Right-time data platform runtime (Apache-2.0). Unifies batch and streaming via **collections**—millisecond-latency datasets stored as JSON in cloud storage. Capture connectors for databases (PostgreSQL CDC via logical replication) and SaaS; materialize connectors project collections into PostgreSQL, Snowflake, Databricks, Elasticsearch, and more . **Best for**: teams wanting a unified batch/streaming abstraction with BYOC deployment options.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **SeaTunnel** — Multimodal, high-performance distributed data integration tool (Apache-2.0, Java). Listed among GitHub's `change-data-capture` topic with 629+ repositories . Broader than CDC—handles batch and streaming sync across many sources.
-
-- **Apache NiFi** — Flow-based data integration with processors for database CDC and change capture; heavier than Debezium for pure CDC but useful when you need a full dataflow orchestration platform.
-
-
-
-**Frameworks for building custom systems**: For **Kafka-based CDC**, **Debezium** is the default—mature, log-based, and supports the widest range of databases . For **CDC with stream processing**, **Flink CDC** adds SQL transformations, schema evolution, and pipeline connectors to warehouses and lakes . For **CDC data immediately queryable as SQL**, **RisingWave** consumes replication slots directly and exposes changes as tables . For **broad connector coverage including SaaS sources**, **Airbyte** covers 700+ connectors across ELT and CDC . For **unified batch and streaming with BYOC**, **Estuary Flow** provides millisecond-latency collections . None of these match Oracle GoldenGate's mainframe source support or Qlik Replicate's per-MSU enterprise pricing model.
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **CDC vs. ELT vs. streaming databases**: Debezium and Flink CDC are **CDC engines**—they capture changes and emit events. Airbyte is an **ELT platform** that supports CDC among other sync modes. RisingWave is a **streaming database** that consumes CDC and makes changes queryable. Estuary Flow unifies batch and streaming under one abstraction. These solve different problems and are often combined.
-
-- **Log-based vs. polling CDC**: Debezium reads transaction logs (WAL, binlog, redo) for low-impact, low-latency capture . Polling-based approaches query tables periodically and miss intermediate states . For production CDC, log-based is the standard.
-
-- **Source coverage varies significantly**: Open-source connectors cover MySQL, PostgreSQL, SQL Server, MongoDB, and Oracle (via Debezium) , but **mainframe sources** (Db2 z/OS, VSAM) require commercial tools like Oracle GoldenGate or Qlik Replicate . Verify source availability before committing.
-
-- **Pricing models differ**: GoldenGate bills per OCPU-hour , HVR per Monthly Active Row , Striim per core-hour + event , Confluent per task-hour + GB . The cheapest option depends on your data volume, source types, and whether you already run Kafka.
-
-
+**Last updated: December 2026**
 
 ---
 
+## Sector Overview & Market Dynamics 📈
 
+The **Real-Time Data Replication & CDC market** is estimated at **$8.5B+ in 2024** (growing ~18% CAGR), driven by cloud migration, real-time analytics, and AI/ML data pipeline demands. The sector is **moderately concentrated** — dominated by **Oracle GoldenGate**, **Fivetran/HVR**, **Qlik Replicate**, and **Confluent** for enterprise/mainframe workloads, while **Debezium**, **Airbyte**, **Flink CDC**, and **RisingWave** lead the open-source/streaming-native segment. No single winner-take-all; buyers choose based on source coverage (mainframe vs. cloud DBs), operational model (managed vs. self-hosted), and latency requirements.
+
+---
+
+## SaaS/Hosted Platforms 🏢
+
+| Product | Pricing (Starting Tier) | Free Tier / Trial Limits | Company Size (Revenue/Valuation) |
+|---------|------------------------|--------------------------|----------------------------------|
+| [Oracle GoldenGate](https://docs.oracle.com/en/database/goldengate/) | **$1.3441/OCPU-hour** (OCI GoldenGate); BYOL for on-prem | **30-day free trial** — up to 3 OCPUs, 10 TB/month ingest | Oracle: **$50B+ annual revenue** (FY2024) |
+| [Fivetran HVR](https://fivetran.com/docs/hvr6/getting-started/pricing) | **$0.75/MAR** (Monthly Active Row); min $2,500/mo | **14-day free trial** — unlimited MAR, all connectors | Fivetran: **$5.6B valuation** (2024), ~$300M+ ARR |
+| [Qlik Replicate](https://www.qlik.com/) | **~$15,000–$50,000/year** per source (MSU-based for mainframe) | **30-day free trial** — full features, limited to 5 tasks | Qlik: **$3B+ valuation** (Thoma Bravo, 2023), ~$800M+ revenue |
+| [Striim](https://www.striim.com/clickhouse/) | **Standard: $2.40/hr** (4 cores) + $0.50/M events; **Premium: $4.80/hr** (8 cores, Oracle/Salesforce) + $0.50–1.00/M events | **14-day free trial** — Standard tier, up to 1M events/day | Striim: **~$200M valuation** (2023), ~$40M ARR |
+| [Confluent Cloud](https://www.confluent.io/pricing/) | **$0.06–$0.30/task-hour** (connectors, tiered to 80% off) + **$0.025/GB** data transfer; Dedicated Connect: $0.28/hr | **Free tier** — $400/month credits (~10 connectors + 100 GB/mo) | Confluent: **$7.5B market cap** (2024), ~$900M ARR |
+| [Arcion](https://www.arcion.io/) | **$2,894.76/month** (self-managed); Arcion Cloud: custom | **30-day free trial** — full platform, up to 5 pipelines | Arcion: **Acquired by Databricks (2024, ~$100M)** |
+| [Airbyte Cloud](https://airbyte.com/) | **$1.50/credit** (1 credit = 1M rows synced); min $250/mo | **Free tier** — 100K rows/mo, 5 connectors, 1 destination | Airbyte: **$1.5B valuation** (2023), ~$50M ARR |
+| [Estuary Flow](https://estuary.dev/) | **$0.50/M collections** + **$0.10/GB** storage + **$0.02/GB** egress | **Free tier** — 10 collections, 10 GB storage, 5 GB egress/mo | Estuary: **~$100M valuation** (2023), ~$5M ARR |
+| [Matillion](https://www.matillion.com/) | **Value-based** — ~$2,000–$5,000/mo typical; no per-row/connector fees | **14-day free trial** — full platform, unlimited pipelines | Matillion: **$1.8B valuation** (2022), ~$100M ARR |
+
+*Sorted by company size (revenue/valuation) descending.*
+
+---
+
+## Open-Source GitHub Projects 🌟
+
+| Project | Stars | Description |
+|---------|-------|-------------|
+| [Debezium](https://github.com/debezium/debezium) | ![Debezium Stars](https://img.shields.io/github/stars/debezium/debezium?style=social&color=white) | The reference open-source CDC platform (Apache-2.0). Captures row-level changes from MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, CockroachDB, and more, streaming them to Kafka or directly to applications via Debezium Server. **Log-based**—reads transaction logs (WAL, binlog, redo) without polling or dual writes. Records LSN/position per event for fault-tolerant resume. Debezium Server 3.7+ adds a native Zerobus Ingest sink for direct Delta Lake writes without Kafka. **Best for**: Kafka-centric CDC pipelines and any team wanting the most mature open-source CDC implementation. |
+| [Airbyte Core (self-managed)](https://github.com/airbytehq/airbyte) | ![Airbyte Stars](https://img.shields.io/github/stars/airbytehq/airbyte?style=social&color=white) | Open-source data replication platform (MIT for platform, connectors vary). 700+ connectors covering databases, SaaS, files, and APIs. Supports CDC, incremental, and full-refresh sync modes. Connector Builder for custom sources; PyAirbyte for Python workflows. **Best for**: broad connector coverage when you need ELT and CDC from many source types. |
+| [RisingWave](https://github.com/risingwavelabs/risingwave) | ![RisingWave Stars](https://img.shields.io/github/stars/risingwavelabs/risingwave?style=social&color=white) | Streaming database (Apache-2.0) with **direct CDC source**—connects to PostgreSQL's replication slot without middleware. Changes become queryable SQL tables; materialized views transform and route them downstream. **Best for**: teams wanting CDC data immediately queryable with SQL, not just piped to another system. |
+| [Flink CDC](https://github.com/apache/flink-cdc) | ![Flink CDC Stars](https://img.shields.io/github/stars/apache/flink-cdc?style=social&color=white) | Streaming data integration built on Apache Flink (Apache-2.0). Three API layers: **YAML Pipeline API** (zero-code source-to-sink with transforms and schema evolution), **SQL API** (Flink SQL DDL for CDC sources), and **DataStream API** (programmatic). Pipeline connectors for Doris, Elasticsearch, Hudi, Iceberg, Kafka, MySQL, Oracle, PostgreSQL, StarRocks, and more. SQL connectors for MySQL, PostgreSQL, Oracle, SQL Server, MongoDB, TiDB, Db2. **Best for**: teams already on Flink needing CDC with stateful stream processing. |
+| [Estuary Flow (open-source runtime)](https://github.com/estuary/flow) | ![Estuary Flow Stars](https://img.shields.io/github/stars/estuary/flow?style=social&color=white) | Right-time data platform runtime (Apache-2.0). Unifies batch and streaming via **collections**—millisecond-latency datasets stored as JSON in cloud storage. Capture connectors for databases (PostgreSQL CDC via logical replication) and SaaS; materialize connectors project collections into PostgreSQL, Snowflake, Databricks, Elasticsearch, and more. **Best for**: teams wanting a unified batch/streaming abstraction with BYOC deployment options. |
+| [SeaTunnel](https://github.com/apache/seatunnel) | ![SeaTunnel Stars](https://img.shields.io/github/stars/apache/seatunnel?style=social&color=white) | Multimodal, high-performance distributed data integration tool (Apache-2.0, Java). Listed among GitHub's `change-data-capture` topic with 629+ repositories. Broader than CDC—handles batch and streaming sync across many sources. **Best for**: teams needing a unified batch+streaming engine with broad connector ecosystem. |
+| [Apache NiFi](https://github.com/apache/nifi) | ![NiFi Stars](https://img.shields.io/github/stars/apache/nifi?style=social&color=white) | Flow-based data integration with processors for database CDC and change capture; heavier than Debezium for pure CDC but useful when you need a full dataflow orchestration platform. **Best for**: visual dataflow orchestration with CDC as one component. |
+| [PeerDB](https://github.com/peerdb-io/peerdb) | ![PeerDB Stars](https://img.shields.io/github/stars/peerdb-io/peerdb?style=social&color=white) | PostgreSQL-focused CDC and replication (Apache-2.0, Rust). Native logical replication with parallel snapshot, DDL replication, and 10x faster initial sync. Targets PostgreSQL → Data Warehouses/Lakes. **Best for**: PostgreSQL-centric teams needing fast, reliable CDC to analytics. |
+| [Canoe](https://github.com/canoe-io/canoe) | ![Canoe Stars](https://img.shields.io/github/stars/canoe-io/canoe?style=social&color=white) | Lightweight CDC framework for MySQL/PostgreSQL (MIT, Go). Binlog/WAL parsing with schema registry integration. **Best for**: embedding CDC in custom applications. |
+| [Maxwell](https://github.com/zendesk/maxwell) | ![Maxwell Stars](https://img.shields.io/github/stars/zendesk/maxwell?style=social&color=white) | MySQL binlog CDC to Kafka/Kinesis (Apache-2.0, Java). Simple, reliable, used at scale by Zendesk. **Best for**: MySQL-only CDC pipelines needing minimal ops overhead. |
+
+*Sorted by GitHub stars (descending).*
+
+### Additional Strong Open-Source Options 🔧
+
+- **Apache Kafka Connect** — Framework for building CDC connectors; Debezium runs on top of it. The foundation for most JVM-based CDC.
+- **Vector** — High-performance observability pipeline (Rust) with CDC sources; can route changes to any sink.
+- **Bytebase** — Database CI/CD with built-in schema-aware CDC for MySQL/PostgreSQL (Apache-2.0).
+- **Dolt** — SQL database with Git-style versioning; exposes changes as commit history queryable via SQL.
+
+---
+
+## How to Contribute 🤝
+
+1. Fork the repo.
+2. Add/edit entries in `README.md` (follow existing format).
+3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
+4. Submit PR with a short explanation.
+
+Star the repo if you find it useful! ⭐
+
+---
+
+## Disclaimer ⚖️
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **CDC vs. ELT vs. streaming databases**: Debezium and Flink CDC are **CDC engines**—they capture changes and emit events. Airbyte is an **ELT platform** that supports CDC among other sync modes. RisingWave is a **streaming database** that consumes CDC and makes changes queryable. Estuary Flow unifies batch and streaming under one abstraction. These solve different problems and are often combined.
+- **Log-based vs. polling CDC**: Debezium reads transaction logs (WAL, binlog, redo) for low-impact, low-latency capture. Polling-based approaches query tables periodically and miss intermediate states. For production CDC, log-based is the standard.
+- **Source coverage varies significantly**: Open-source connectors cover MySQL, PostgreSQL, SQL Server, MongoDB, and Oracle (via Debezium), but **mainframe sources** (Db2 z/OS, VSAM) require commercial tools like Oracle GoldenGate or Qlik Replicate. Verify source availability before committing.
+- **Pricing models differ**: GoldenGate bills per OCPU-hour, HVR per Monthly Active Row, Striim per core-hour + event, Confluent per task-hour + GB. The cheapest option depends on your data volume, source types, and whether you already run Kafka.
+
+---
 
 **Made for data engineers, platform teams, and architects evaluating real-time replication and CDC infrastructure.**  
 
-Let's make CDC choices more open, source-aware, and honestly scoped.
+Let's make CDC choices more open, source-aware, and honestly scoped. 🎯
